@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import Login from "./components/Auth/Login";
 import AdminDashboard from "./components/Dashboard/AdminDashboard";
 import EmployeeDashboard from "./components/Dashboard/EmployeeDashboard";
@@ -55,6 +56,7 @@ useEffect(() => {
 
       {user == "admin" && <AdminDashboard changeUser={setUser}/>}
       {user == "employee" && <EmployeeDashboard changeUser={setUser} data = {loggedInUserData}/>}
+      <SpeedInsights />
     </>
   );
 }
